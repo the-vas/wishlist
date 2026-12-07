@@ -15,6 +15,7 @@
     import { navItems } from "$lib/components/navigation/navigation";
     import { setFormatter, setLocale } from "$lib/i18n";
     import Toaster from "$lib/components/toaster/Toaster.svelte";
+    import SafeHTML from "$lib/components/SafeHTML.svelte";
 
     const { data, children }: LayoutProps = $props();
 
@@ -132,5 +133,5 @@
 <Toaster yShift={toasterYShift} />
 
 <svelte:head>
-    {@html webManifestLink}
+    <SafeHTML html={webManifestLink}></SafeHTML>
 </svelte:head>
